@@ -1,0 +1,369 @@
+:root {
+    --white: #ffffff;
+    --black: #000000;
+    --blue: #e3f3fc;
+    --blue-light: #f4faff;
+    --blue-hover: #d5ecf9;
+    --border-color: #e5f3fa;
+    --progress-color: #cce6f5;
+    --gray: #f2f4f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 40px 0;
+
+    background-color: var(--white);
+    color: var(--black);
+
+    font-family: "Hiragino Sans", "Meiryo", sans-serif;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    padding: 35px 25px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px
+        rgba(173, 216, 230, 0.15);
+
+    text-align: center;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0 0 15px;
+}
+
+h2 {
+    font-size: 26px;
+    margin: 0 0 10px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.luck-level-box {
+    background-color: var(--blue-light);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.luck-level-box p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+#luck-level {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+#luck-message {
+    font-size: 13px;
+}
+
+.result-box {
+    background-color: var(--white);
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+
+    padding: 25px 15px;
+    margin-bottom: 25px;
+    min-height: 230px;
+}
+
+.omikuji-icon {
+    font-size: 45px;
+}
+
+#result {
+    font-size: 55px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+#message {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+
+    background-color: var(--blue);
+    color: var(--black);
+
+    border: none;
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--blue-hover);
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px
+        rgba(173, 216, 230, 0.2);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    background-color: #f2f2f2;
+    color: var(--black);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid #7ab9d8;
+    outline-offset: 4px;
+}
+
+.probability-box {
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+
+    padding: 15px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.probability-box summary {
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#probability-list {
+    margin-top: 15px;
+}
+
+.probability-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.probability-name {
+    width: 45px;
+    flex-shrink: 0;
+}
+
+.probability-track {
+    flex: 1;
+    height: 10px;
+
+    background-color: #f2f7fa;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.probability-bar {
+    height: 100%;
+    background-color: var(--progress-color);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.probability-value {
+    width: 35px;
+    text-align: right;
+}
+
+#task-date {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.task-status {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.status-box {
+    flex: 1;
+
+    background-color: var(--blue-light);
+    border-radius: 15px;
+
+    padding: 15px 5px;
+}
+
+.status-box p {
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.status-box strong {
+    font-size: 28px;
+}
+
+.status-box span {
+    font-size: 14px;
+}
+
+#level-progress {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 25px;
+}
+
+.level-step {
+    flex: 1;
+    font-size: 12px;
+    text-align: center;
+}
+
+.level-bar {
+    height: 9px;
+    background-color: var(--gray);
+    border-radius: 5px;
+    margin-bottom: 6px;
+}
+
+.level-step.active .level-bar {
+    background-color: var(--progress-color);
+}
+
+.daily-task-box {
+    background-color: #f7fbfe;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    padding: 25px 15px;
+    margin-bottom: 20px;
+}
+
+#task-level-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+#task-content {
+    font-size: 22px;
+    margin: 15px 0 5px;
+}
+
+.task-count {
+    margin: 10px 0;
+}
+
+#task-count {
+    font-size: 55px;
+    font-weight: bold;
+}
+
+.task-count span {
+    font-size: 22px;
+    margin-left: 5px;
+}
+
+#task-status-message {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#task-notice {
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 15px 0 0;
+}
+
+#task-notice:empty {
+    display: none;
+}
+
+footer {
+    font-size: 12px;
+    text-align: center;
+    padding: 10px 15px;
+}
+
+.animation {
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    70% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 20px 0;
+        gap: 20px;
+    }
+
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    #result {
+        font-size: 48px;
+    }
+
+    #task-count {
+        font-size: 48px;
+    }
+
+    button {
+        font-size: 16px;
+    }
+}
