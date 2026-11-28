@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のおみくじ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- おみくじエリア -->
+    <section class="container">
+
+        <h1>今日のおみくじ</h1>
+
+        <p class="description">
+            あなたの今日の運勢を占ってみよう！
+        </p>
+
+        <!-- 運気レベル -->
+        <div class="luck-level-box">
+            <p>現在の運気レベル</p>
+            <strong id="luck-level">Lv.1 / 7</strong>
+            <p id="luck-message">通常の運気</p>
+        </div>
+
+        <!-- おみくじ結果 -->
+        <div class="result-box" aria-live="polite">
+
+            <div class="omikuji-icon">🎋</div>
+
+            <div id="result">？</div>
+
+            <p id="message">
+                ボタンを押して運勢を占おう
+            </p>
+
+        </div>
+
+        <!-- おみくじボタン -->
+        <button id="draw-button">
+            おみくじを引く
+        </button>
+
+        <!-- 排出確率 -->
+        <details class="probability-box">
+
+            <summary>現在の排出確率</summary>
+
+            <div id="probability-list"></div>
+
+        </details>
+
+    </section>
+
+    <!-- デイリータスクエリア -->
+    <section class="container task-container">
+
+        <h2>今日のタスク</h2>
+
+        <p id="task-date"></p>
+
+        <!-- レベルと連続クリア日数 -->
+        <div class="task-status">
+
+            <div class="status-box">
+                <p>現在のレベル</p>
+                <strong id="task-level">1</strong>
+                <span>/ 7</span>
+            </div>
+
+            <div class="status-box">
+                <p>連続クリア</p>
+                <strong id="task-streak">0</strong>
+                <span>日</span>
+            </div>
+
+        </div>
+
+        <!-- レベル進捗バー -->
+        <div id="level-progress"></div>
+
+        <!-- タスク内容 -->
+        <div class="daily-task-box" aria-live="polite">
+
+            <p id="task-level-label">LEVEL 1</p>
+
+            <h3 id="task-content">腕立て伏せ</h3>
+
+            <div class="task-count">
+                <strong id="task-count">1</strong>
+                <span>回</span>
+            </div>
+
+            <p id="task-status-message">
+                今日中にタスクを達成しよう！
+            </p>
+
+        </div>
+
+        <!-- タスククリアボタン -->
+        <button id="task-clear-button">
+            タスククリア
+        </button>
+
+        <!-- クリア後のメッセージ -->
+        <p id="task-notice"></p>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
